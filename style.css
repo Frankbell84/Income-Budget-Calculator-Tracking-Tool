@@ -1,0 +1,241 @@
+/*
+  Global style sheet for the Budget Breakdown Tool.
+  Defines colors, typography, layout and responsive rules. Tweaking
+  these variables and classes will allow you to easily rebrand the
+  application without touching the markup or functionality.
+*/
+
+:root {
+  --primary: #3567bd;
+  --secondary: #4caf50;
+  --danger: #e74c3c;
+  --background: #f7f9fc;
+  --card-bg: #ffffff;
+  --border-color: #e1e4e8;
+  --text-color: #333333;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  margin: 0;
+  padding: 0;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+header {
+  background: var(--primary);
+  color: #fff;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+header p {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+}
+
+main {
+  padding: 1rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+h2 {
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.input-group,
+.percentages,
+.mortgage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  flex: 1 1 200px;
+  font-weight: bold;
+}
+
+.input-group input {
+  flex: 1 1 200px;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.percentages .percentage-input {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 100px;
+}
+
+.percentages .percentage-input label {
+  font-weight: bold;
+}
+
+.percentages .percentage-input input {
+  margin-top: 0.25rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.range-input {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+}
+
+.range-input label {
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.range-input input[type="range"] {
+  width: 100%;
+}
+
+button.primary-btn,
+button.secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  transition: background 0.2s ease;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: #fff;
+}
+
+.primary-btn:hover {
+  /* Slightly darker shade for hover state */
+  background: #2f59a5;
+}
+
+.secondary-btn {
+  background: var(--secondary);
+  color: #fff;
+}
+
+.secondary-btn:hover {
+  /* Slightly darker shade for hover state */
+  background: #3e9a44;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+table th,
+table td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem;
+  text-align: left;
+}
+
+table thead {
+  background: var(--primary);
+  color: #fff;
+}
+
+table tbody tr:nth-child(even) {
+  background: #f2f6fc;
+}
+
+table tbody tr:hover {
+  background: #eaf1fd;
+}
+
+/* Make inputs and selects inside the tables take up the full cell width */
+#expenses-table input,
+#expenses-table select,
+#debts-table input,
+#debts-table select {
+  width: 95%;
+  padding: 0.3rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.expense-summary p,
+.debt-summary p {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+.warning {
+  color: var(--danger);
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+footer {
+  background: var(--primary);
+  color: #fff;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .input-group,
+  .percentages,
+  .mortgage-controls {
+    flex-direction: column;
+  }
+
+  button.primary-btn,
+  button.secondary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

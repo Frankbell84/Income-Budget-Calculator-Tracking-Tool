@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Breakdown Tool</title>
+    <!--
+      Simple, self‑contained budgeting tool inspired by a spreadsheet.
+      This page provides a guided interface to input your income, allocate
+      your budget into Needs, Wants and Savings, estimate an ideal mortgage
+      payment range and track both expenses and debts. All interactions are
+      handled client‑side in script.js so the tool works offline and can
+      be served as a static site.
+    -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Load Font Awesome for icons (served via CDN) -->
+    <script
+      src="https://kit.fontawesome.com/a076d05399.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <header>
+      <h1>📊 Budget Breakdown Tool</h1>
+      <p>
+        Determine your financial qualifications and affordability by
+        providing a clear breakdown of income, budget allocations and ideal
+        mortgage payments.
+      </p>
+    </header>
+
+    <main>
+      <!-- Income and Budget Allocation -->
+      <section id="income-section">
+        <h2>Income &amp; Budget Allocation</h2>
+        <div class="card">
+          <div class="input-group">
+            <label for="net-income">Net Monthly Income ($)</label>
+            <input
+              type="number"
+              id="net-income"
+              placeholder="Enter your monthly net income"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <div class="percentages">
+            <div class="percentage-input">
+              <label for="needs-percentage">Needs (%)</label>
+              <input
+                type="number"
+                id="needs-percentage"
+                min="0"
+                max="100"
+                value="50"
+              />
+            </div>
+            <div class="percentage-input">
+              <label for="wants-percentage">Wants (%)</label>
+              <input
+                type="number"
+                id="wants-percentage"
+                min="0"
+                max="100"
+                value="30"
+              />
+            </div>
+            <div class="percentage-input">
+              <label for="savings-percentage">Savings (%)</label>
+              <input
+                type="number"
+                id="savings-percentage"
+                min="0"
+                max="100"
+                value="20"
+              />
+            </div>
+          </div>
+          <button id="calculate-budget" class="primary-btn">
+            Calculate Budget
+          </button>
+          <div class="budget-results">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Percentage</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Needs</td>
+                  <td id="needs-percent-display">50%</td>
+                  <td id="needs-amount">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Wants</td>
+                  <td id="wants-percent-display">30%</td>
+                  <td id="wants-amount">$0.00</td>
+                </tr>
+                <tr>
+                  <td>Savings</td>
+                  <td id="savings-percent-display">20%</td>
+                  <td id="savings-amount">$0.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="warning" id="percent-warning"></p>
+        </div>
+      </section>
+
+      <!-- Mortgage Section -->
+      <section id="mortgage-section">
+        <h2>Ideal Mortgage Payments</h2>
+        <div class="card">
+          <p>
+            Keep your mortgage payment within a safe percentage of your
+            income. Adjust the sliders to explore different ranges and see
+            what may be affordable.
+          </p>
+          <div class="mortgage-controls">
+            <div class="range-input">
+              <label
+                for="mortgage-min"
+                >Min % of Income:
+                <strong id="mortgage-min-val">25</strong>%</label
+              >
+              <input
+                type="range"
+                id="mortgage-min"
+                min="5"
+                max="50"
+                step="1"
+                value="25"
+              />
+            </div>
+            <div class="range-input">
+              <label
+                for="mortgage-max"
+                >Max % of Income:
+                <strong id="mortgage-max-val">35</strong>%</label
+              >
+              <input
+                type="range"
+                id="mortgage-max"
+                min="5"
+                max="60"
+                step="1"
+                value="35"
+              />
+            </div>
+          </div>
+          <button id="calculate-mortgage" class="primary-btn">
+            Calculate Mortgage Range
+          </button>
+          <div class="mortgage-results">
+            <p>
+              Based on an income of <strong id="mortgage-income">$0.00</strong>
+              your ideal mortgage payment range is:
+            </p>
+            <ul>
+              <li>
+                Minimum Payment: <span id="mortgage-min-payment">$0.00</span>
+              </li>
+              <li>
+                Maximum Payment: <span id="mortgage-max-payment">$0.00</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expense Tracker Section -->
+      <section id="expenses-section">
+        <h2>Expense Tracker</h2>
+        <div class="card">
+          <table id="expenses-table">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Amount ($)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <button id="add-expense" class="secondary-btn">
+            <i class="fas fa-plus"></i> Add Expense
+          </button>
+          <div class="expense-summary">
+            <p>Total Spending: <strong id="total-expense">$0.00</strong></p>
+            <p>
+              Total Needs Spending:
+              <strong id="needs-expense">$0.00</strong>
+            </p>
+            <p>
+              Total Wants Spending:
+              <strong id="wants-expense">$0.00</strong>
+            </p>
+            <p>
+              Remaining Needs Budget:
+              <strong id="remaining-needs">$0.00</strong>
+            </p>
+            <p>
+              Remaining Wants Budget:
+              <strong id="remaining-wants">$0.00</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Debt Tracker Section -->
+      <section id="debts-section">
+        <h2>Debt Status</h2>
+        <div class="card">
+          <table id="debts-table">
+            <thead>
+              <tr>
+                <th>Debt Name</th>
+                <th>Outstanding Balance ($)</th>
+                <th>Monthly Payment ($)</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <button id="add-debt" class="secondary-btn">
+            <i class="fas fa-plus"></i> Add Debt
+          </button>
+          <div class="debt-summary">
+            <p>
+              Total Outstanding Debt:
+              <strong id="total-debt">$0.00</strong>
+            </p>
+            <p>
+              Total Monthly Debt Payments:
+              <strong id="total-debt-payments">$0.00</strong>
+            </p>
+            <p>
+              Debt‑to‑Income Ratio (DTI):
+              <strong id="debt-to-income">0%</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Budget Breakdown Tool – Empowering your financial journey</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
